@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics for Quantum Computing — Lecture 1</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Reveal.js Core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Reveal.js Print/PDF Stylesheet (loaded only when ?print-pdf is present) -->
+  <script>
+    (function () {
+      var isPrint = /print-pdf/gi.test(window.location.search);
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.type = 'text/css';
+      link.href = isPrint
+        ? 'https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/css/print/pdf.css'
+        : 'https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/css/print/paper.css';
+      link.media = isPrint ? '' : 'print';
+      document.head.appendChild(link);
+      if (isPrint) document.documentElement.classList.add('print-pdf');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Ambient background layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="grain"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="custom-progress" aria-hidden="true"><div class="custom-progress-bar" id="customProgressBar"></div></div>
+
+  <!-- Top HUD -->
+  <div class="hud-top">
+    <div class="hud-brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">PQC · Lecture 01</span>
+    </div>
+    <button class="toc-toggle" id="tocToggle" aria-label="Toggle Table of Contents">
+      <i class="fa-solid fa-list-ul"></i>
+      <span>Contents</span>
+    </button>
+  </div>
+
+  <!-- Table of Contents Drawer -->
+  <aside class="toc-drawer" id="tocDrawer" aria-hidden="true">
+    <div class="toc-inner">
+      <div class="toc-header">
+        <span class="toc-label">Table of Contents</span>
+        <button class="toc-close" id="tocClose" aria-label="Close TOC"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <ol class="toc-list" id="tocList"></ol>
+      <div class="toc-footer">
+        <span>← → navigate</span>
+        <span>F fullscreen</span>
+        <span>S speaker notes</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="reveal">
+    <div class="slides">
+
+<!-- ========================================================= -->
+<!-- SLIDE 1 : LIGHT–MATTER INTERACTION                        -->
+<!-- ========================================================= -->
+
+<section data-transition="zoom"
+         data-slide-title="Light–Matter Interaction">
+
+<div class="slide slide-title">
+
+<div class="title-left">
+
+<span class="chip">
+Lecture 02
+</span>
+
+<h1 class="mega-title">
+
+<span class="highlight">
+
+Light–Matter
+
+</span>
+
+<br>
+
+Interaction
+
+</h1>
+
+<p class="subtitle">
+
+Understanding how photons interact with atoms
+
+</p>
+
+<div class="takeaway">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<span>
+
+Light–Matter Interaction forms the foundation of lasers, photonics and quantum technologies.
+
+</span>
+
+</div>
+
+</div>
+
+<div class="title-right">
+
+<svg viewBox="0 0 420 420">
+
+<defs>
+
+<linearGradient id="beam"
+x1="0%"
+x2="100%">
+
+<stop offset="0%"
+stop-color="#00C8FF"/>
+
+<stop offset="100%"
+stop-color="#7C4DFF"/>
+
+</linearGradient>
+
+</defs>
+
+<!-- Atom -->
+
+<circle cx="290"
+cy="210"
+r="60"
+fill="none"
+stroke="#00C8FF"
+stroke-width="2"/>
+
+<circle
+cx="290"
+cy="210"
+r="8"
+fill="#FFB300"/>
+
+<!-- Incoming light -->
+
+<line x1="40"
+y1="210"
+x2="220"
+y2="210"
+stroke="url(#beam)"
+stroke-width="5"/>
+
+<polygon
+points="220,205 240,210 220,215"
+fill="#00C8FF"/>
+
+<text
+x="120"
+y="190"
+fill="#E6EDF3"
+font-size="18">
+
+Photon
+
+</text>
+
+</svg>
+
+</div>
+
+<aside class="notes">
+
+Introduce the importance of light interacting with atoms before discussing quantum mechanics.
+
+</aside>
+
+</div>
+
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- SLIDE 2 : LEARNING OBJECTIVES                             -->
+<!-- ========================================================= -->
+
+<section data-transition="fade">
+
+<div class="slide">
+
+<div class="slide-head">
+
+<span class="chip">
+
+Learning Outcomes
+
+</span>
+
+<h2 class="section-title">
+
+Learning Objectives
+
+</h2>
+
+</div>
+
+<ul class="achievement-list">
+
+<li class="ach-item fragment">
+
+<span class="ach-check">
+
+<i class="fa-solid fa-check"></i>
+
+</span>
+
+<span>
+
+Explain the meaning of light–matter interaction.
+
+</span>
+
+</li>
+
+<li class="ach-item fragment">
+
+<span class="ach-check">
+
+<i class="fa-solid fa-check"></i>
+
+</span>
+
+<span>
+
+Describe absorption, spontaneous emission and stimulated emission.
+
+</span>
+
+</li>
+
+<li class="ach-item fragment">
+
+<span class="ach-check">
+
+<i class="fa-solid fa-check"></i>
+
+</span>
+
+<span>
+
+Relate photon energy to atomic transitions.
+
+</span>
+
+</li>
+
+<li class="ach-item fragment">
+
+<span class="ach-check">
+
+<i class="fa-solid fa-check"></i>
+
+</span>
+
+<span>
+
+Appreciate the importance of light–matter interaction in quantum technologies.
+
+</span>
+
+</li>
+
+</ul>
+
+<div class="takeaway fragment">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<span>
+
+These concepts are fundamental to lasers, photonics and quantum computing.
+
+</span>
+
+</div>
+
+<aside class="notes">
+
+Reveal objectives one at a time.
+
+</aside>
+
+</div>
+
+</section>
+
+
+
+
+<!-- ========================================================= -->
+<!-- SLIDE 3 : WHAT IS LIGHT?                                  -->
+<!-- ========================================================= -->
+
+<section data-transition="fade">
+
+<div class="slide slide-two-col">
+
+<div>
+
+<div class="slide-head">
+
+<span class="chip">
+
+Concept
+
+</span>
+
+<h2 class="section-title">
+
+What is Light?
+
+</h2>
+
+</div>
+
+<ul>
+
+<li class="fragment">
+
+Electromagnetic radiation.
+
+</li>
+
+<li class="fragment">
+
+Dual nature: wave and particle.
+
+</li>
+
+<li class="fragment">
+
+Energy carried in packets called <strong>photons.</strong>
+
+</li>
+
+</ul>
+
+<div class="glass-card fragment definition">
+
+<h3>
+
+Photon Energy
+
+</h3>
+
+<p style="text-align:center;font-size:1.15em;">
+
+\\[
+E=h\nu=\frac{hc}{\lambda}
+\\]
+
+</p>
+
+</div>
+
+</div>
+
+<div>
+
+<svg viewBox="0 0 360 320">
+
+<!-- Wave -->
+
+<path
+d="M20 90
+Q50 40 80 90
+T140 90
+T200 90
+T260 90
+T320 90"
+stroke="#00C8FF"
+stroke-width="4"
+fill="none"
+class="fragment"/>
+
+<text
+x="250"
+y="55"
+fill="#E6EDF3"
+font-size="18">
+
+Wave
+
+</text>
+
+<!-- Photon -->
+
+<circle
+cx="170"
+cy="220"
+r="28"
+fill="#FFB300"
+class="fragment"/>
+
+<text
+x="170"
+y="226"
+text-anchor="middle"
+fill="black"
+font-size="18">
+
+γ
+
+</text>
+
+<text
+x="170"
+y="275"
+text-anchor="middle"
+fill="#E6EDF3"
+font-size="18">
+
+Photon
+
+</text>
+
+</svg>
+
+</div>
+
+<aside class="notes">
+
+Explain wave–particle duality before introducing photons.
+
+Finally derive the photon-energy relation.
+
+</aside>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- SLIDE 4 : WHAT IS MATTER?                                -->
+<!-- ========================================================= -->
+
+<section data-transition="fade"
+         data-slide-title="What is Matter?">
+
+<div class="slide slide-two-col">
+
+<div>
+
+<div class="slide-head">
+
+<span class="chip">
+Concept
+</span>
+
+<h2 class="section-title">
+What is Matter?
+</h2>
+
+</div>
+
+<p class="fragment">
+
+Matter consists of atoms having
+<strong>discrete energy levels.</strong>
+
+</p>
+
+<div class="glass-card definition fragment">
+
+<h3>Key Idea</h3>
+
+<p>
+
+Electrons cannot possess arbitrary energies.
+They can occupy only specific allowed energy states.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div>
+
+<svg viewBox="0 0 320 320">
+
+<!-- Energy axis -->
+
+<line x1="70"
+      y1="260"
+      x2="70"
+      y2="40"
+      stroke="#9AA4B2"
+      stroke-width="2"/>
+
+<text x="52"
+      y="30"
+      fill="#E6EDF3"
+      font-size="18">
+E
+</text>
+
+<!-- E1 -->
+
+<line class="fragment"
+      x1="90"
+      y1="240"
+      x2="250"
+      y2="240"
+      stroke="#00C8FF"
+      stroke-width="4"/>
+
+<text x="265"
+      y="246"
+      fill="#E6EDF3"
+      font-size="18">
+E₁
+</text>
+
+<!-- E2 -->
+
+<line class="fragment"
+      x1="90"
+      y1="160"
+      x2="250"
+      y2="160"
+      stroke="#00C8FF"
+      stroke-width="4"/>
+
+<text x="265"
+      y="166"
+      fill="#E6EDF3"
+      font-size="18">
+E₂
+</text>
+
+<!-- E3 -->
+
+<line class="fragment"
+      x1="90"
+      y1="80"
+      x2="250"
+      y2="80"
+      stroke="#00C8FF"
+      stroke-width="4"/>
+
+<text x="265"
+      y="86"
+      fill="#E6EDF3"
+      font-size="18">
+E₃
+</text>
+
+</svg>
+
+</div>
+
+<aside class="notes">
+
+Introduce discrete energy levels.
+
+Explain that electrons occupy only permitted states.
+
+</aside>
+
+</div>
+
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- SLIDE 5 : ABSORPTION                                     -->
+<!-- ========================================================= -->
+
+<section data-transition="fade"
+         data-slide-title="Absorption">
+
+<div class="slide slide-two-col">
+
+<div>
+
+<div class="slide-head">
+
+<span class="chip">
+
+Interaction
+
+</span>
+
+<h2 class="section-title">
+
+Absorption
+
+</h2>
+
+</div>
+
+<ul>
+
+<li class="fragment">
+
+An atom absorbs a photon.
+
+</li>
+
+<li class="fragment">
+
+The electron moves to a higher energy state.
+
+</li>
+
+<li class="fragment">
+
+Transition occurs only when the photon energy matches the energy difference.
+
+</li>
+
+</ul>
+
+<div class="glass-card keyidea fragment">
+
+<h3>
+
+Condition
+
+</h3>
+
+<p style="text-align:center;font-size:1.15em;">
+
+\\[
+h\nu = E_2-E_1
+\\]
+
+</p>
+
+</div>
+
+</div>
+
+
+<div>
+
+<svg viewBox="0 0 320 320">
+
+<!-- Levels -->
+
+<line x1="90" y1="250"
+      x2="240" y2="250"
+      stroke="#00C8FF"
+      stroke-width="4"/>
+
+<line x1="90" y1="110"
+      x2="240" y2="110"
+      stroke="#00C8FF"
+      stroke-width="4"/>
+
+<text x="255" y="255"
+fill="#E6EDF3">E₁</text>
+
+<text x="255" y="115"
+fill="#E6EDF3">E₂</text>
+
+<!-- Electron -->
+
+<circle class="fragment"
+cx="165"
+cy="250"
+r="8"
+fill="#FFB300"/>
+
+<!-- Upward arrow -->
+
+<line class="fragment"
+x1="165"
+y1="238"
+x2="165"
+y2="125"
+stroke="#FFB300"
+stroke-width="4"/>
+
+<polygon class="fragment"
+points="160,128 170,128 165,112"
+fill="#FFB300"/>
+
+<!-- Photon -->
+
+<text class="fragment"
+x="70"
+y="175"
+fill="#00C8FF"
+font-size="20">
+
+hν
+
+</text>
+
+</svg>
+
+</div>
+
+<aside class="notes">
+
+Explain that absorption occurs only when the photon energy equals the energy gap.
+
+</aside>
+
+</div>
+
+</section>
+
+
+
+<!-- ========================================================= -->
+<!-- SLIDE 6 : SPONTANEOUS EMISSION                           -->
+<!-- ========================================================= -->
+
+<section data-transition="fade"
+         data-slide-title="Spontaneous Emission">
+
+<div class="slide slide-two-col">
+
+<div>
+
+<div class="slide-head">
+
+<span class="chip">
+
+Interaction
+
+</span>
+
+<h2 class="section-title">
+
+Spontaneous Emission
+
+</h2>
+
+</div>
+
+<ul>
+
+<li class="fragment">
+
+Excited atom returns to a lower energy state.
+
+</li>
+
+<li class="fragment">
+
+A photon is emitted randomly.
+
+</li>
+
+<li class="fragment">
+
+Responsible for ordinary light sources.
+
+</li>
+
+</ul>
+
+<div class="glass-card remember fragment">
+
+<h3>
+
+Remember
+
+</h3>
+
+<p>
+
+The emitted photon has a random direction and phase.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div>
+
+<svg viewBox="0 0 320 320">
+
+<!-- Energy levels -->
+
+<line x1="90"
+y1="250"
+x2="240"
+y2="250"
+stroke="#00C8FF"
+stroke-width="4"/>
+
+<line x1="90"
+y1="110"
+x2="240"
+y2="110"
+stroke="#00C8FF"
+stroke-width="4"/>
+
+<text x="255"
+y="255"
+fill="#E6EDF3">
+
+E₁
+
+</text>
+
+<text x="255"
+y="115"
+fill="#E6EDF3">
+
+E₂
+
+</text>
+
+<!-- Electron -->
+
+<circle class="fragment"
+cx="165"
+cy="110"
+r="8"
+fill="#FFB300"/>
+
+<!-- Downward arrow -->
+
+<line class="fragment"
+x1="165"
+y1="122"
+x2="165"
+y2="236"
+stroke="#FFB300"
+stroke-width="4"/>
+
+<polygon class="fragment"
+points="160,232 170,232 165,248"
+fill="#FFB300"/>
+
+<!-- Random photon -->
+
+<line class="fragment"
+x1="180"
+y1="160"
+x2="250"
+y2="120"
+stroke="#7C4DFF"
+stroke-width="4"/>
+
+<polygon class="fragment"
+points="245,118 258,116 250,128"
+fill="#7C4DFF"/>
+
+</svg>
+
+</div>
+
+<aside class="notes">
+
+Contrast spontaneous emission with absorption.
+
+Emphasize the random nature of the emitted photon.
+
+</aside>
+
+</div>
+
+</section>
+<!-- ========================================================= -->
+<!-- SLIDE 7 : STIMULATED EMISSION                             -->
+<!-- ========================================================= -->
+
+<section data-transition="fade"
+         data-slide-title="Stimulated Emission">
+
+<div class="slide slide-two-col">
+
+<div>
+
+<div class="slide-head">
+
+<span class="chip">
+
+Interaction
+
+</span>
+
+<h2 class="section-title">
+
+Stimulated Emission
+
+</h2>
+
+</div>
+
+<ul>
+
+<li class="fragment">
+
+An excited atom is struck by an incoming photon.
+
+</li>
+
+<li class="fragment">
+
+The atom emits a second photon.
+
+</li>
+
+<li class="fragment">
+
+Both photons are identical.
+
+</li>
+
+<li class="fragment">
+
+Same energy, frequency, phase and direction.
+
+</li>
+
+</ul>
+
+<div class="glass-card example fragment">
+
+<h3>
+
+Importance
+
+</h3>
+
+<p>
+
+Stimulated emission is the physical principle behind the
+<strong>LASER</strong>.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div>
+
+<svg viewBox="0 0 360 340">
+
+<!-- Energy levels -->
+
+<line x1="110"
+y1="250"
+x2="250"
+y2="250"
+stroke="#00C8FF"
+stroke-width="4"/>
+
+<line x1="110"
+y1="90"
+x2="250"
+y2="90"
+stroke="#00C8FF"
+stroke-width="4"/>
+
+<text x="265"
+y="255"
+fill="#E6EDF3">E₁</text>
+
+<text x="265"
+y="95"
+fill="#E6EDF3">E₂</text>
+
+<!-- Excited electron -->
+
+<circle class="fragment"
+
+cx="180"
+
+cy="90"
+
+r="8"
+
+fill="#FFB300"/>
+
+<!-- Incoming photon -->
+
+<line class="fragment"
+
+x1="20"
+
+y1="170"
+
+x2="150"
+
+y2="170"
+
+stroke="#7C4DFF"
+
+stroke-width="4"/>
+
+<polygon class="fragment"
+
+points="145,165 160,170 145,175"
+
+fill="#7C4DFF"/>
+
+<!-- Downward transition -->
+
+<line class="fragment"
+
+x1="180"
+
+y1="102"
+
+x2="180"
+
+y2="236"
+
+stroke="#FFB300"
+
+stroke-width="4"/>
+
+<polygon class="fragment"
+
+points="175,232 185,232 180,248"
+
+fill="#FFB300"/>
+
+<!-- Two photons -->
+
+<line class="fragment"
+
+x1="205"
+
+y1="150"
+
+x2="320"
+
+y2="120"
+
+stroke="#00C8FF"
+
+stroke-width="4"/>
+
+<line class="fragment"
+
+x1="205"
+
+y1="180"
+
+x2="320"
+
+y2="150"
+
+stroke="#00C8FF"
+
+stroke-width="4"/>
+
+</svg>
+
+</div>
+
+<div class="takeaway fragment">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<span>
+
+Stimulated emission produces coherent light.
+
+</span>
+
+</div>
+
+<aside class="notes">
+
+Highlight that the emitted photon is an exact copy of the incident photon.
+
+This is the basis of laser amplification.
+
+</aside>
+
+</div>
+
+</section>
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- SLIDE 8 : COMPARISON                                     -->
+<!-- ========================================================= -->
+
+<section data-transition="fade"
+         data-slide-title="Comparison">
+
+<div class="slide">
+
+<div class="slide-head">
+
+<span class="chip">
+
+Comparison
+
+</span>
+
+<h2 class="section-title">
+
+Absorption vs Emission Processes
+
+</h2>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Property</th>
+
+<th>Absorption</th>
+
+<th>Spontaneous</th>
+
+<th>Stimulated</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr class="fragment">
+
+<td>Electron</td>
+
+<td>Moves Up</td>
+
+<td>Moves Down</td>
+
+<td>Moves Down</td>
+
+</tr>
+
+<tr class="fragment">
+
+<td>Photon</td>
+
+<td>Consumed</td>
+
+<td>Created</td>
+
+<td>Copied</td>
+
+</tr>
+
+<tr class="fragment">
+
+<td>Direction</td>
+
+<td>Incoming</td>
+
+<td>Random</td>
+
+<td>Controlled</td>
+
+</tr>
+
+<tr class="fragment">
+
+<td>Phase</td>
+
+<td>—</td>
+
+<td>Random</td>
+
+<td>Identical</td>
+
+</tr>
+
+<tr class="fragment">
+
+<td>Application</td>
+
+<td>Spectroscopy</td>
+
+<td>LED</td>
+
+<td>Laser</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<div class="takeaway fragment">
+
+<i class="fa-solid fa-scale-balanced"></i>
+
+<span>
+
+Only stimulated emission generates coherent light.
+
+</span>
+
+</div>
+
+<aside class="notes">
+
+Use this slide to consolidate all three interaction mechanisms.
+
+</aside>
+
+</div>
+
+</section>
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- SLIDE 9 : APPLICATIONS                                   -->
+<!-- ========================================================= -->
+
+<section data-transition="fade"
+         data-slide-title="Applications">
+
+<div class="slide">
+
+<div class="slide-head">
+
+<span class="chip">
+
+Applications
+
+</span>
+
+<h2 class="section-title">
+
+Applications of Light–Matter Interaction
+
+</h2>
+
+</div>
+
+<div class="card-grid">
+
+<div class="glass-card fragment">
+
+<div class="card-icon">
+
+<i class="fa-solid fa-bolt"></i>
+
+</div>
+
+<h3>Laser</h3>
+
+<p>
+
+Stimulated emission produces coherent monochromatic light.
+
+</p>
+
+</div>
+
+<div class="glass-card fragment">
+
+<div class="card-icon">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+</div>
+
+<h3>LED</h3>
+
+<p>
+
+Spontaneous emission converts electrical energy into light.
+
+</p>
+
+</div>
+
+<div class="glass-card fragment">
+
+<div class="card-icon">
+
+<i class="fa-solid fa-solar-panel"></i>
+
+</div>
+
+<h3>Solar Cell</h3>
+
+<p>
+
+Absorption converts light into electrical energy.
+
+</p>
+
+</div>
+
+<div class="glass-card fragment">
+
+<div class="card-icon">
+
+<i class="fa-solid fa-network-wired"></i>
+
+</div>
+
+<h3>Optical Fibre</h3>
+
+<p>
+
+Photons carry information with minimal transmission loss.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="takeaway fragment">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+<span>
+
+Nearly every modern photonic technology is based on light–matter interaction.
+
+</span>
+
+</div>
+
+<aside class="notes">
+
+Relate each application to the corresponding physical process.
+
+Students should recognize these devices from daily life.
+
+</aside>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- SLIDE 10 : FROM LIGHT TO QUANTUM COMPUTING                -->
+<!-- ========================================================= -->
+
+<section data-transition="zoom"
+         data-slide-title="Connection to Quantum Computing">
+
+<div class="slide">
+
+<div class="slide-head">
+
+<span class="chip">
+
+Big Picture
+
+</span>
+
+<h2 class="section-title">
+
+From Light–Matter Interaction to Quantum Computing
+
+</h2>
+
+<p class="lead">
+
+Every quantum computer ultimately manipulates the interaction between light and matter.
+
+</p>
+
+</div>
+
+<div style="margin-top:45px;">
+
+<svg viewBox="0 0 1500 220">
+
+<defs>
+
+<marker id="arrow2"
+markerWidth="10"
+markerHeight="10"
+refX="8"
+refY="3"
+orient="auto">
+
+<polygon points="0 0,10 3,0 6"
+fill="#00C8FF"/>
+
+</marker>
+
+</defs>
+
+<!-- Photon -->
+
+<g class="fragment">
+
+<circle cx="80"
+cy="110"
+r="28"
+fill="#FFB300"/>
+
+<text x="80"
+y="170"
+text-anchor="middle"
+fill="white"
+font-size="20">
+
+Photon
+
+</text>
+
+</g>
+
+<!-- -->
+
+<g class="fragment">
+
+<line x1="108"
+y1="110"
+x2="205"
+y2="110"
+stroke="#00C8FF"
+stroke-width="3"
+marker-end="url(#arrow2)"/>
+
+<rect x="210"
+y="82"
+width="140"
+height="56"
+rx="10"
+fill="#1F2633"
+stroke="#00C8FF"/>
+
+<text x="280"
+y="116"
+text-anchor="middle"
+fill="white"
+font-size="20">
+
+Atom
+
+</text>
+
+</g>
+
+<!-- -->
+
+<g class="fragment">
+
+<line x1="350"
+y1="110"
+x2="445"
+y2="110"
+stroke="#00C8FF"
+stroke-width="3"
+marker-end="url(#arrow2)"/>
+
+<rect x="450"
+y="82"
+width="190"
+height="56"
+rx="10"
+fill="#1F2633"
+stroke="#00C8FF"/>
+
+<text x="545"
+y="116"
+text-anchor="middle"
+fill="white"
+font-size="20">
+
+Energy Levels
+
+</text>
+
+</g>
+
+<!-- -->
+
+<g class="fragment">
+
+<line x1="640"
+y1="110"
+x2="735"
+y2="110"
+stroke="#00C8FF"
+stroke-width="3"
+marker-end="url(#arrow2)"/>
+
+<rect x="740"
+y="82"
+width="190"
+height="56"
+rx="10"
+fill="#1F2633"
+stroke="#00C8FF"/>
+
+<text x="835"
+y="116"
+text-anchor="middle"
+fill="white"
+font-size="20">
+
+Quantum State
+
+</text>
+
+</g>
+
+<!-- -->
+
+<g class="fragment">
+
+<line x1="930"
+y1="110"
+x2="1025"
+y2="110"
+stroke="#00C8FF"
+stroke-width="3"
+marker-end="url(#arrow2)"/>
+
+<rect x="1030"
+y="82"
+width="110"
+height="56"
+rx="10"
+fill="#1F2633"
+stroke="#00C8FF"/>
+
+<text x="1085"
+y="116"
+text-anchor="middle"
+fill="white"
+font-size="20">
+
+Qubit
+
+</text>
+
+</g>
+
+<!-- -->
+
+<g class="fragment">
+
+<line x1="1140"
+y1="110"
+x2="1235"
+y2="110"
+stroke="#00C8FF"
+stroke-width="3"
+marker-end="url(#arrow2)"/>
+
+<rect x="1240"
+y="82"
+width="220"
+height="56"
+rx="10"
+fill="#FFB300"
+stroke="#FFB300"/>
+
+<text x="1350"
+y="116"
+text-anchor="middle"
+fill="black"
+font-size="20">
+
+Quantum Computer
+
+</text>
+
+</g>
+
+</svg>
+
+</div>
+
+<div class="takeaway fragment">
+
+<i class="fa-solid fa-link"></i>
+
+<span>
+
+Light–Matter Interaction provides the physical mechanism used to create, control and measure qubits.
+
+</span>
+
+</div>
+
+<aside class="notes">
+
+This is the most important slide of today's lecture.
+
+Students should realize that today's physics becomes tomorrow's quantum hardware.
+
+</aside>
+
+</div>
+
+</section>
+
+
+
+
+
+<!-- ========================================================= -->
+<!-- SLIDE 11 : SUMMARY                                        -->
+<!-- ========================================================= -->
+
+<section data-transition="zoom"
+         data-slide-title="Lecture Summary">
+
+<div class="slide">
+
+<div class="slide-head">
+
+<span class="chip">
+
+Summary
+
+</span>
+
+<h2 class="section-title">
+
+Lecture Summary
+
+</h2>
+
+</div>
+
+<div class="achievement-list">
+
+<div class="ach-item fragment">
+
+<div class="ach-check">
+
+<i class="fa-solid fa-check"></i>
+
+</div>
+
+<div>
+
+Light behaves both as a wave and as a stream of photons.
+
+</div>
+
+</div>
+
+<div class="ach-item fragment">
+
+<div class="ach-check">
+
+<i class="fa-solid fa-check"></i>
+
+</div>
+
+<div>
+
+Atoms possess discrete energy levels.
+
+</div>
+
+</div>
+
+<div class="ach-item fragment">
+
+<div class="ach-check">
+
+<i class="fa-solid fa-check"></i>
+
+</div>
+
+<div>
+
+Absorption, spontaneous emission and stimulated emission govern light–matter interaction.
+
+</div>
+
+</div>
+
+<div class="ach-item fragment">
+
+<div class="ach-check">
+
+<i class="fa-solid fa-check"></i>
+
+</div>
+
+<div>
+
+Stimulated emission enables laser operation.
+
+</div>
+
+</div>
+
+<div class="ach-item fragment">
+
+<div class="ach-check">
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</div>
+
+<div>
+
+These concepts form the physical basis of quantum technologies.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="glass-card remember fragment">
+
+<h3>
+
+Looking Ahead
+
+</h3>
+
+<p>
+
+In the next lecture we will study
+<strong>Coherence</strong>,
+which explains why laser light behaves very differently from ordinary light.
+
+</p>
+
+</div>
+
+<aside class="notes">
+
+Recap the complete lecture.
+
+Tell students that coherence is the missing ingredient needed before understanding quantum interference.
+
+</aside>
+
+</div>
+
+</section>
+
+
+    </div>
+  </div>
+
+  <!-- Slide counter -->
+  <div class="slide-counter" id="slideCounter"><span id="curSlide">1</span> <span class="sep">/</span> <span id="totSlide">12</span></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/bloch-sphere.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
