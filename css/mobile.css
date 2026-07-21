@@ -1,0 +1,173 @@
+/* =====================================================
+   PQC THEME v2
+   Mobile Overrides
+   ===================================================== */
+
+/* -------------------------
+   Phones & Small Tablets
+-------------------------- */
+
+@media screen and (max-width:900px){
+
+html,
+body{
+    overflow-x:hidden;
+}
+
+/* Allow vertical scrolling */
+
+.reveal .slides section{
+
+    height:auto !important;
+    min-height:100vh;
+    overflow-y:auto;
+
+    padding:20px 16px 40px;
+
+}
+
+/* Slide container */
+
+.slide{
+
+    width:100%;
+    max-width:100%;
+    margin:auto;
+
+}
+
+/* Headings */
+
+.section-title{
+
+    font-size:2rem !important;
+    line-height:1.2;
+
+}
+
+.lead{
+
+    font-size:1.1rem;
+    line-height:1.5;
+
+}
+
+.slide p,
+.slide li{
+
+    font-size:1rem;
+    line-height:1.7;
+
+}
+
+/* Chips */
+
+.chip{
+
+    font-size:.75rem;
+    padding:6px 14px;
+
+}
+
+/* Two-column layouts */
+
+.slide-grid,
+.two-column,
+.content-grid{
+
+    display:flex !important;
+    flex-direction:column !important;
+
+    gap:24px;
+
+}
+
+/* Cards */
+
+.card-grid{
+
+    grid-template-columns:1fr !important;
+
+}
+
+/* Glass cards */
+
+.glass-card{
+
+    padding:18px;
+
+}
+
+/* Achievement list */
+
+.achievement-list{
+
+    gap:16px;
+
+}
+
+/* SVG */
+
+svg{
+
+    width:100% !important;
+    max-width:100%;
+    height:auto;
+
+}
+
+/* Images */
+
+img{
+
+    max-width:100%;
+    height:auto;
+
+}
+
+/* Tables */
+
+table{
+
+    display:block;
+    overflow-x:auto;
+
+    white-space:nowrap;
+
+}
+
+/* Equations */
+
+.katex-display{
+
+    overflow-x:auto;
+    overflow-y:hidden;
+
+}
+
+/* Takeaway */
+
+.takeaway{
+
+    margin-top:20px;
+    padding:18px;
+
+}
+
+/* Reveal Controls */
+
+.reveal .controls{
+
+    transform:scale(1.35);
+
+}
+
+/* Progress bar */
+
+.reveal .progress{
+
+    height:6px;
+
+}
+
+}

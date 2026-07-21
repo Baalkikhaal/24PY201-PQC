@@ -1,0 +1,16 @@
+@media print{
+
+.reveal .controls,
+.reveal .progress{
+
+    display:none;
+
+}
+
+.slide{
+
+    page-break-after:always;
+
+}
+
+}
